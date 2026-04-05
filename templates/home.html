@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<a href="/add">Add Note</a>
+
+<ul>
+    {% for note in notes %}
+        <li>
+            {{ note.content }}
+            <a href="/edit/{{ note.id }}">Edit</a>
+            <a href="/delete/{{ note.id }}">Delete</a>
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %}
